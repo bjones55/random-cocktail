@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Cocktail Generator</title>
+  <link rel="stylesheet" href="/public/styles/main.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Random Cocktail Generator</h1>
+    
+   <a href="/get-cocktail" class="button-link">
+  <button>Get a Random Cocktail</button>
+</a>
+<a href="/get-cocktail">
+  <button>Get a Random Cocktail</button>
+</a>
+    <% if (locals.cocktail) { %>
+      <div class="cocktail-result">
+        <h2><%= cocktail.strDrink %></h2>
+        <img src="<%= cocktail.strDrinkThumb %>" alt="<%= cocktail.strDrink %>">
+        <h3>Instructions</h3>
+        <p><%= cocktail.strInstructions %></p>
+      </div>
+    <% } %>
+
+    <% if (locals.error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+  </div>
+</body>
+</html>
